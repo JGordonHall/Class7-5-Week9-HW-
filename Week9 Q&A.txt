@@ -1,0 +1,84 @@
+Load Balancers:
+
+Q1: How does load balancing contribute to Fault tolerance? What about high availability? 
+
+A1: Load balancing contributes to Fault tolerance by preventing a single point of failure from overloaded servers by spreading traffic across multiple compute instances, thus allowing instances to run without interruption. High availability is related to Fault tolerance but is different in that High availability is focused on maintaining the agreed on SLA (Service Level Agreement) with SLOs that focus on building architecture with minimal downtown (brief interruption, with fast recovery times). Fault tolerance is more focused on keeping a configuration running no matter what.
+
+
+
+Q2: Do global load balancers decrease latency for end users? Why or why not? 
+
+A2: Global load balancers decrease latency for the end user by routing the user to the closest vm available geographically. 
+
+Q3: What are LB health checks for? Do we always need them? Is a LB different from a reverse proxy?
+
+A3: LB Health Checks ensure instances are healthy and running. They are always needed, LB's a RP's are similar in that they both manage traffic to the server. They're different in a number of ways, such as in the domain of security. Where reverse proxies focus is on security via access control and rate limiting as well as protection against DDoS. LB's provide basic security features like firewall rules and IP whitelisting. 
+
+Q4: What are LB routing rules and URL maps for? Give an example or two of them in use.
+
+A4: LB routing rules and URL maps define how an Application Load Balancer routes incoming HTTP/HTTPS requests to the correct backend service. One working example could be path based routing to different buckets representing the backend.  This config could be done when a site has different groups of static files and you want the load balancer to route requests to the correct storage bucket based on the URL path.
+
+Q5: Explain what an anycast IP address is used for in the context of a global load balancer.
+
+A5: An anycast IP gives a global load balancer one public IP address that works worldwide. So no matter where a user is located, they connect to the same IP. From there, Google’s network takes over and routes the request through the best nearby edge location, then sends it to a healthy backend that can handle the traffic.
+
+
+
+
+
+
+Cloud Armor:
+
+Q1: What does cloud armor offer? 
+
+A: Cloud Armor is basically GCP's WAF on steroids. It offers protection from DDoS attacks, Bots, web based attacks, bad traffic, bouncer for unauthorized access. 
+
+
+
+Q2: Why is it used in the first place?
+
+A2: Cloud Armor is used as a Security measure to prevent dangerous web traffic from reaching the users servers.
+
+Q3: What layer in the OSI model does it operate at? Why is this important and how is this firewall different from VPC firewall rules? 
+
+A3: Cloud Armor operates at Layer 7 of the OCI model. Its important because Layer 7 security can inspect web request details which is key because most attacks at the app level hide inside normal looking web traffic. In addition to network connection details like VPC firewall rules. 
+
+Q4: What are rate based rules for?
+
+A4: In short, rate based rules are for controlling request volume. Rate based rules are used to slow down or block clients that are sending too many requests (like in a DDoS)
+
+Q5: What is reCAPTCHA and how does it relate to this service?
+
+A5: Google reCAPTCHA helps protect your website from spam, abuse, and fraudulent activities (per google documentation, reCAPTCHA is part of the Google Cloud Fraud Defense)  reCAPTCHA helps identify whether traffic is  human or automated. 
+
+
+Cloud CDN:
+
+Q1: What are POPs used for?
+
+A1: POP = Points of Presence. Edge locations google uses to store cached content to be closer to users. Helps reduce latency.
+
+Q2: What kind of files are served with Cloud CDN? 
+
+A2: Images, HTML, Media (video and audio), API responses
+
+Q3: What services can be used with cloud CDN for the source of content (the origin)? 
+
+A3: NEGs (Serverless, Zonal, Internal), Cloud Storage Buckets for static files, Instance Groups
+
+Q4: Does Cloud CDN help protect against any types of malicious actors or cyberattacks? Explain. 
+
+A4: Cloud CDN helps reduce backend load by serving repeated requests from Google’s edge cache. It can also restrict content access with signed URLs and signed cookies.
+
+Q5: Should an enterprise always use cloud CDN? Why or why not? 
+
+A5: No, an enterprise should not automatically use Cloud CDN for everything. Google says Cloud CDN uses Google’s global edge network to serve content closer to users, which can accelerate websites and applications. It is a good fit when the content can be safely cached, but Google also notes that not all HTTP responses are cacheable, so private, user specific, or constantly changing data should be handled carefully.
+
+
+Q6: What is TTL and how does it control content “freshness”?
+
+A6: TTL = Time to live. In Cloud CDN, it controls how long cached content is considered fresh before Cloud CDN needs to revalidate it or fetch a newer copy from the origin.
+
+
+
+
